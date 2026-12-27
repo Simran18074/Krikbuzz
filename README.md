@@ -40,6 +40,18 @@ npm start
 
 Open `http://localhost:3001` (works in an incognito window with no prior state).
 
+### Split Deployment (Backend on Render + Frontend on Vercel)
+- **Backend (Render Web Service):**
+  - Root Directory: `server`
+  - Build Command: `npm install`
+  - Start Command: `npm start`
+  - Env Vars: `JWT_SECRET=<random-secret>`, optional `GEMINI_API_KEY`
+- **Frontend (Vercel):**
+  - Root Directory: `client`
+  - Build Command: `npm run build`
+  - Output Directory: `dist`
+  - Env Vars: `VITE_API_URL=https://<your-render-service>.onrender.com`
+
 ### 3. Run Tests
 
 ```bash

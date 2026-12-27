@@ -78,6 +78,17 @@ export interface InningsSummary {
   highlights: string[];
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+export function getWsUrl(matchId: string, since: number): string {
+  if (API_BASE) {
+    const wsBase = API_BASE.replace(/^http/i, 'ws');
+    return `${wsBase}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;
+}
+
 export async function apiFetch<T>(
   path: string,
   options: { method?: string; body?: unknown; token?: string | null } = {}
@@ -85,7 +96,8 @@ export async function apiFetch<T>(
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
-  const res = await fetch(path, {
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, {
     method: options.method || 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,

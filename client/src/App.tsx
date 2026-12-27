@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   apiFetch,
+  getWsUrl,
   Ball,
   ChatMessage,
   InningsSummary,
@@ -127,8 +128,7 @@ export default function App() {
     let closedByUser = false;
 
     function connect() {
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const url = `${proto}//${window.location.host}/ws?matchId=demo&since=${lastSeqRef.current}`;
+      const url = getWsUrl('demo', lastSeqRef.current);
       ws = new WebSocket(url);
 
       ws.onopen = () => setWsConnected(true);
